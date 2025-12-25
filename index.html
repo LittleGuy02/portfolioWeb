@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lieandra Fadillah | Web Developer</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#020617,#0f172a);
+    color:white;
+    scroll-behavior:smooth;
+    overflow-x:hidden;
+}
+
+/* background animation */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(56,189,248,.15), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(99,102,241,.15), transparent 40%);
+    z-index:-2;
+    animation:bgMove 12s infinite alternate;
+}
+@keyframes bgMove{
+    from{transform:translateY(0);}
+    to{transform:translateY(-60px);}
+}
+
+/* partikel */
+canvas{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+}
+
+/* navbar */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(15,23,42,.9);
+    backdrop-filter:blur(12px);
+    z-index:1000;
+}
+
+nav h1{
+    color:#38bdf8;
+    font-size:22px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    position:relative;
+}
+
+nav ul li a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0;
+    height:2px;
+    background:#38bdf8;
+    transition:.3s;
+}
+
+nav ul li a:hover::after{
+    width:100%;
+}
+
+/* section */
+section{
+    min-height:100vh;
+    padding:120px 40px;
+}
+
+/* home */
+#home{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+}
+
+.profile-card{
+    background:rgba(255,255,255,.06);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:20px;
+    max-width:350px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(56,189,248,.25);
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+.profile-card img{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    border:4px solid #38bdf8;
+    margin-bottom:20px;
+}
+
+.profile-card h2{font-size:24px;}
+.profile-card h3{color:#38bdf8;margin:10px 0;}
+.profile-card p{font-size:14px;opacity:.9;line-height:1.6;}
+
+.home-text{
+    max-width:520px;
+}
+
+.home-text h1{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.home-text span{
+    color:#38bdf8;
+    text-shadow:0 0 15px rgba(56,189,248,.8);
+}
+
+.home-text p{
+    font-size:16px;
+    line-height:1.8;
+    opacity:.9;
+    margin-bottom:30px;
+}
+
+/* button */
+.btn{
+    display:inline-block;
+    padding:12px 30px;
+    background:#38bdf8;
+    color:black;
+    border-radius:30px;
+    font-weight:bold;
+    text-decoration:none;
+    position:relative;
+    overflow:hidden;
+}
+
+.btn::after{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:rgba(255,255,255,.5);
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    transition:.6s;
+}
+
+.btn:hover::after{
+    transform:translate(-50%,-50%) scale(1);
+    opacity:0;
+}
+
+/* about & project */
+#about, #projects{
+    background:rgba(255,255,255,.03);
+}
+
+.about-container{
+    max-width:1000px;
+    margin:auto;
+    text-align:center;
+}
+
+.about-container h2{
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+.about-container p{
+    font-size:16px;
+    line-height:1.8;
+    opacity:.9;
+    margin-bottom:40px;
+}
+
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.skill-box{
+    background:rgba(255,255,255,.05);
+    padding:20px;
+    border-radius:15px;
+    transition:.3s;
+    text-align:left;
+}
+
+.skill-box:hover{
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:0 0 25px rgba(56,189,248,.4);
+}
+
+.skill-box h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+/* Contact*/
+#contact{
+    text-align:center;
+}
+
+.contact-box{
+    max-width:500px;
+    margin:auto;
+    background:rgba(255,255,255,.05);
+    padding:30px;
+    border-radius:20px;
+}
+
+/* footer */
+footer{
+    text-align:center;
+    padding:20px;
+    opacity:.7;
+}
+
+/* scroll animation */
+.fade{
+    opacity:0;
+    transform:translateY(40px) scale(.95);
+    transition:.9s cubic-bezier(.19,1,.22,1);
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+/* responsif */
+@media(max-width:768px){
+    .home-text h1{font-size:32px;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+    <h1>MyPortfolio</h1>
+    <ul>
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#projects">PROJECTS</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+    </ul>
+</nav>
+
+<!-- home -->
+<section id="home">
+    <div class="profile-card fade">
+        <img src="profile.jpeg">
+        <h2>Lieandra Fadillah</h2>
+        <h3>Front-End Web Developer</h3>
+        <p>
+            Seorang Web Developer yang fokus membangun website modern,
+            interaktif, dan responsif.
+        </p>
+    </div>
+
+    <div class="home-text fade">
+        <h1>Halo, Saya <span id="typing"></span></h1>
+        <p>
+            Saya adalah seorang <b>Front-End Web Developer</b> yang
+            memiliki ketertarikan besar pada UI modern dan animasi web.
+            Saya senang mengubah ide menjadi website nyata yang hidup
+            dan nyaman digunakan.
+        </p>
+        <a href="#projects" class="btn">Lihat Project</a>
+    </div>
+</section>
+
+<!-- About Me -->
+<section id="about">
+    <div class="about-container fade">
+        <h2>Tentang Saya</h2>
+        <p>
+            Saya terbiasa belajar secara mandiri, mengerjakan project nyata,
+            dan memahami dasar pemrograman dengan baik.
+            Saya percaya bahwa konsistensi dan eksplorasi adalah kunci
+            berkembang di dunia teknologi.
+        </p>
+
+        <div class="skills">
+            <div class="skill-box"><h3>HTML</h3>Semantic, struktur rapi</div>
+            <div class="skill-box"><h3>CSS</h3>Flexbox, Grid, Animasi</div>
+            <div class="skill-box"><h3>JavaScript</h3>DOM, Logic, Interaksi</div>
+            <div class="skill-box"><h3>Python</h3>Command suggestion</div>
+            <div class="skill-box"><h3>C++</h3>Monitor CPU, RAM, disk</div>
+            <div class="skill-box"><h3>Git & GitHub</h3>Version Control</div>
+        </div>
+    </div>
+</section>
+
+<!-- project -->
+<section id="projects">
+    <div class="about-container fade">
+        <h2>Project Saya</h2>
+        <p>Beberapa project yang pernah saya kerjakan:</p>
+
+        <div class="skills">
+            <div class="skill-box">
+                <h3>Portfolio Website</h3>
+                Website modern dengan animasi dan desain profesional.
+            </div>
+            <div class="skill-box">
+                <h3>Landing Page Interaktif</h3>
+                UI promosi dengan efek hover dan animasi.
+            </div>
+            <div class="skill-box">
+                <h3>Linux Utility Toolkit</h3>
+                Tool CLI Python untuk produktivitas.
+            </div>
+            <div class="skill-box">
+                <h3>Website Kolaborasi</h3>
+                Project tim menggunakan Git.
+            </div>
+            <div class="skill-box">
+                <h3>Mini Project C++</h3>
+                Manajemen mata pelajaran.
+            </div>
+            <div class="skill-box">
+                <h3>Linux User</h3>
+                Peningkatan Kualitas dan Stabilitas.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- contact -->
+<section id="contact">
+    <h2 class="fade">Hubungi Saya</h2>
+    <div class="contact-box fade">
+        <p><b>Email:</b> kianaa@gmail.com</p>
+        <p><b>GitHub:</b> github.com/LittleGuy02</p>
+        <p><b>LinkedIn:</b> linkedin.com/in/Root</p>
+        <p>Saya terbuka untuk kerja, freelance, dan kolaborasi.</p>
+    </div>
+</section>
+
+<footer>
+    © 2025 Lieandra Fadillah | Portfolio Web Developer
+</footer>
+
+<script>
+// partikel effect
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+for(let i=0;i<60;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*2+1,
+        dx:(Math.random()-.5)*0.5,
+        dy:(Math.random()-.5)*0.5
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle="rgba(56,189,248,.7)";
+        ctx.fill();
+        p.x+=p.dx;
+        p.y+=p.dy;
+        if(p.x<0||p.x>canvas.width) p.dx*=-1;
+        if(p.y<0||p.y>canvas.height) p.dy*=-1;
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+
+//Scroll effect
+const fades=document.querySelectorAll(".fade");
+window.addEventListener("scroll",()=>{
+    fades.forEach(el=>{
+        if(el.getBoundingClientRect().top < innerHeight-100){
+            el.classList.add("show");
+        }
+    });
+});
+
+// typing
+const text="Lieandra Fadillah";
+let i=0;
+const typing=document.getElementById("typing");
+function type(){
+    if(i<text.length){
+        typing.innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(type,120);
+    }
+}
+type();
+</script>
+
+</body>
+</html>
